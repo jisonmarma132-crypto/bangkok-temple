@@ -1,0 +1,744 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* ================= CURSOR ================= */
+body {
+    font-family: "Prompt", "Segoe UI", sans-serif;
+    color: #222;
+    background: #fff;
+    cursor: default;
+    line-height: 1.6;
+}
+
+/* ================= HEADER ================= */
+.header {
+    position: fixed;                 /* เปลี่ยนจาก absolute → fixed */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 0 6%;
+    z-index: 100;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.35); /* พื้นหลังโปร่งแสง */
+    backdrop-filter: blur(8px);      /* เบลอพื้นหลังนิด ๆ */
+    transition: background 0.3s ease;
+}
+
+.logo {
+    justify-self: start;
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    height: 40px !important;
+    width: auto !important;
+    max-width: 160px !important;
+    display: block;
+    object-fit: contain;
+}
+
+.site-title {
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+.menu {
+    display: flex;
+    gap: 28px;
+    justify-self: end;
+}
+
+.menu a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.menu a:hover {
+    opacity: 0.7;
+}
+/* ================= HERO + SWIPER ================= */
+.hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.hero-swiper {
+    width: 100%;
+    height: 100%;
+}
+
+.hero-swiper .swiper-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.32);   /* จาก 0.45 → 0.32 (สว่างขึ้น) */
+    z-index: 2;
+    pointer-events: none;
+}
+
+.hero-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+    text-align: center;
+    max-width: 800px;
+    padding: 20px;
+    pointer-events: none;
+    color: #fff;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);  /* เพิ่มเงาให้ตัวอักษรชัดขึ้น */
+}
+
+.subtitle {
+    font-size: 14px;
+    letter-spacing: 6px;
+    margin-bottom: 20px;
+    opacity: 0.95;
+}
+
+.hero-content h1 {
+    font-size: clamp(48px, 8vw, 92px);
+    line-height: 1.05;
+    margin-bottom: 24px;
+    font-weight: 700;
+}
+
+.hero-content p:last-child {
+    font-size: 17px;
+    line-height: 1.75;
+    opacity: 0.95;
+}
+
+/* ปุ่ม Previous / Next */
+.hero-swiper .swiper-button-prev,
+.hero-swiper .swiper-button-next {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.15);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    backdrop-filter: blur(4px);
+    transition: 0.3s;
+}
+
+.hero-swiper .swiper-button-prev:hover,
+.hero-swiper .swiper-button-next:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.hero-swiper .swiper-button-prev::after,
+.hero-swiper .swiper-button-next::after {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* จุด indicator */
+.hero-swiper .swiper-pagination-bullet {
+    background: #fff;
+    opacity: 0.5;
+    width: 10px;
+    height: 10px;
+}
+
+.hero-swiper .swiper-pagination-bullet-active {
+    opacity: 1;
+    background: #fff;
+}
+
+/* ปุ่มเลื่อนลง */
+.scroll-button {
+    position: absolute;
+    z-index: 4;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.arrow {
+    font-size: 28px;
+    animation: arrowMove 1.5s infinite;
+}
+
+@keyframes arrowMove {
+    0%   { transform: translateY(0); }
+    50%  { transform: translateY(8px); }
+    100% { transform: translateY(0); }
+}
+/* ================= CONTACT ================= */
+.contact {
+    background: #1a1a1a;
+    color: #fff;
+    text-align: center;
+    padding: 90px 5%;
+}
+
+.contact h2 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+}
+
+.contact p {
+    font-size: 17px;
+    opacity: 0.9;
+    line-height: 1.6;
+}
+
+.contact p:last-child {
+    margin-top: 14px;
+    font-size: 15px;
+    opacity: 0.65;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+}
+/* ================= PLACES ================= */
+.places {
+    min-height: 100vh;
+    background: #f7f3eb;          /* พื้นหลังใหม่ (เทาฟ้าอ่อน) */
+    color: #222;
+    padding: 90px 5%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title p {
+    letter-spacing: 5px;
+    font-size: 12px;
+    margin-bottom: 10px;
+    color: #777;
+}
+
+.section-title h2 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.section-title span {
+    color: #666;
+    font-size: 14px;
+}
+
+/* Grid - พยายามโชว์ 5 ใบต่อแถว */
+.places-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 80px;
+}
+
+/* การ์ดแต่ละใบ */
+.place-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+    transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+}
+
+/* เอฟเฟกต์ตอนชี้ */
+.place-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* รูปภาพ */
+.card-image {
+    width: 100%;
+    height: 80px;
+    overflow: hidden;
+    position: relative;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+/* รูปซูมเมื่อชี้การ์ด */
+.place-card:hover .card-image img {
+    transform: scale(1.12);
+}
+
+/* ชั้นสีดำบาง ๆ ตอนชี้ (เพิ่มความเท่) */
+.card-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0);
+    transition: background 0.35s ease;
+}
+
+.place-card:hover .card-image::after {
+    background: rgba(0, 0, 0, 0.15);
+}
+
+/* เนื้อหาในการ์ด */
+.card-content {
+    padding: 12px 14px 16px;
+    transition: all 0.3s ease;
+}
+
+.place-card:hover .card-content {
+    background: #fafafa;
+}
+
+/* ปุ่ม */
+.card-btn {
+    display: inline-block;
+    padding: 5px 12px;
+    background: #222;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 16px;
+    font-size: 11.5px;
+    transition: all 0.3s ease;
+}
+
+.place-card:hover .card-btn {
+    background: #000;
+    transform: translateY(-2px);
+}
+/* ========== Responsive ========== */
+@media (max-width: 1200px) {
+    .places-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .places-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .places {
+        padding: 70px 4%;
+    }
+
+    .section-title h2 {
+        font-size: 28px;
+    }
+
+    .places-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .card-image {
+        height: 95px;
+    }
+
+    .card-content h3 {
+        font-size: 13px;
+    }
+
+    .card-content p {
+        font-size: 11.5px;
+    }
+}
+/* ========== Responsive - มือถือ ========== */
+@media (max-width: 768px) {
+
+    /* Header */
+    .header {
+        height: 70px;
+        padding: 0 4%;
+        grid-template-columns: auto 1fr auto;
+        gap: 12px;
+    }
+
+  .logo {
+    justify-self: start;
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    height: 40px !important;
+    width: auto !important;
+    max-width: 160px !important;
+    display: block;
+    object-fit: contain;
+}
+    }
+
+    .site-title {
+        font-size: 16px;
+        letter-spacing: 0.5px;
+    }
+
+    .menu {
+        gap: 14px;
+    }
+
+    .menu a {
+        font-size: 13px;
+    }
+
+    /* Hero */
+    .hero-content {
+        padding: 0 20px;
+        max-width: 100%;
+    }
+
+    .subtitle {
+        font-size: 12px;
+        letter-spacing: 4px;
+        margin-bottom: 14px;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(36px, 10vw, 52px);
+        margin-bottom: 18px;
+    }
+
+    .hero-content p:last-child {
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    .scroll-button {
+        bottom: 28px;
+        font-size: 14px;
+    }
+
+    .arrow {
+        font-size: 24px;
+    }
+
+    /* ปุ่ม Swiper บนมือถือ */
+    .hero-swiper .swiper-button-prev,
+    .hero-swiper .swiper-button-next {
+        width: 40px;
+        height: 40px;
+    }
+
+    .hero-swiper .swiper-button-prev::after,
+    .hero-swiper .swiper-button-next::after {
+        font-size: 16px;
+    }
+
+    /* Contact */
+    .contact {
+        padding: 70px 5%;
+    }
+
+    .contact h2 {
+        font-size: 26px;
+    }
+
+    .contact p {
+        font-size: 15px;
+    }
+
+
+/* จอเล็กมาก (มือถือเล็ก) */
+@media (max-width: 480px) {
+
+    .header {
+        height: 64px;
+        padding: 0 3.5%;
+    }
+
+    .logo {
+        font-size: 15px;
+    }
+
+    .site-title {
+        font-size: 14px;
+    }
+
+    .menu {
+        gap: 10px;
+    }
+
+    .menu a {
+        font-size: 12px;
+    }
+
+    .hero-content h1 {
+        font-size: 34px;
+    }
+
+    .hero-content p:last-child {
+        font-size: 14px;
+    }
+}
+/* ================= DETAIL PAGE ================= */
+.detail-header {
+    background: rgba(0, 0, 0, 0.75);
+}
+
+.detail-page {
+    padding: 120px 5% 80px;
+    background: #f7f3eb;
+    min-height: 100vh;
+}
+
+.detail-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.back-btn {
+    display: inline-block;
+    margin-bottom: 30px;
+    color: #333;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    color: #000;
+    transform: translateX(-4px);
+}
+
+/* รูปในหน้า Detail */
+.detail-image {
+    width: 100%;
+    max-width: 380px;           /* จำกัดความกว้างบนคอม */
+    margin: 0 auto 40px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+    background: #eee;
+}
+
+.detail-image img {
+    width: 100%;
+    height: auto;               /* สำคัญ: ไม่บังคับความสูง */
+    display: block;
+    object-fit: contain;        /* แสดงรูปเต็ม ไม่ครอป */
+}
+.detail-content h1 {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #1a1a1a;
+}
+
+.full-name {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.detail-info {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 40px;
+    padding: 20px 0;
+    border-top: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.info-item strong {
+    font-size: 13px;
+    color: #888;
+    font-weight: 500;
+}
+
+.info-item span {
+    font-size: 16px;
+    color: #222;
+}
+
+.detail-content h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin: 30px 0 12px;
+    color: #1a1a1a;
+}
+
+.detail-content p {
+    font-size: 16px;
+    line-height: 1.75;
+    color: #444;
+}
+
+/* Responsive หน้า Detail */
+@media (max-width: 768px) {
+    .detail-page {
+        padding: 100px 4% 60px;
+    }
+
+    .detail-image {
+        height: 260px;
+        margin-bottom: 28px;
+    }
+
+    .detail-content h1 {
+        font-size: 28px;
+    }
+
+    .detail-info {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+/* ================= CONTACT ================= */
+.contact {
+    background: #1a1a1a;
+    color: #fff;
+    padding: 100px 5% 90px;
+}
+
+.contact-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.contact .section-title p {
+    color: #aaa;
+}
+
+.contact .section-title h2 {
+    color: #fff;
+}
+
+.contact .section-title span {
+    color: #999;
+}
+
+.contact-content {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 60px;
+    margin-top: 50px;
+    align-items: start;
+}
+
+/* ข้อมูลติดต่อ */
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.contact-item strong {
+    display: block;
+    font-size: 13px;
+    color: #aaa;
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+}
+
+.contact-item p {
+    font-size: 17px;
+    color: #fff;
+    opacity: 0.9;
+}
+
+/* ฟอร์ม */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1px solid #333;
+    border-radius: 10px;
+    background: #222;
+    color: #fff;
+    font-family: "Prompt", sans-serif;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #777;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #666;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.submit-btn {
+    padding: 14px 28px;
+    background: #fff;
+    color: #111;
+    border: none;
+    border-radius: 10px;
+    font-family: "Prompt", sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    width: fit-content;
+}
+
+.submit-btn:hover {
+    background: #eaeaea;
+    transform: translateY(-2px);
+}
+
+/* Responsive Contact */
+@media (max-width: 768px) {
+    .contact {
+        padding: 70px 5% 60px;
+    }
+
+    .contact-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+}

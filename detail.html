@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>รายละเอียดวัด - Bangkok Temples</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header detail-header">
+        <div class="logo">
+    <img src="images/logo.png" alt="Bangkok Temples">
+</div>
+        <div class="site-title">Bangkok Temples</div>
+        <nav class="menu">
+            <a href="index.html">หน้าแรก</a>
+            <a href="index.html#places">ชื่อวัด</a>
+            <a href="index.html#contact">ติดต่อ</a>
+        </nav>
+    </header>
+
+    <main class="detail-page">
+        <div class="detail-container">
+
+            <a href="index.html#places" class="back-btn">← กลับไปหน้าหลัก</a>
+
+            <div class="detail-image">
+                <img id="temple-image" src="" alt="รูปวัด">
+            </div>
+
+            <div class="detail-content">
+                <h1 id="temple-name">ชื่อวัด</h1>
+                <p class="full-name" id="temple-fullname"></p>
+
+                <!-- ประวัติย่อ -->
+                <section class="detail-section">
+                    <h2>ประวัติย่อ</h2>
+                    <p id="temple-short"></p>
+                </section>
+
+                <!-- ประวัติความเป็นมา -->
+                <section class="detail-section">
+                    <h2>ประวัติความเป็นมา</h2>
+                    <p id="temple-full"></p>
+                </section>
+
+                <!-- กิจกรรมของวัด -->
+                <section class="detail-section">
+                    <h2>กิจกรรมของวัด</h2>
+                    <ul id="temple-activities" class="activities-list"></ul>
+                </section>
+
+                <!-- ข้อมูลการเข้าชม -->
+                <section class="detail-section">
+                    <h2>ข้อมูลการเข้าชม</h2>
+                    <div class="visit-info">
+                        <div class="info-row">
+                            <strong>ที่ตั้ง</strong>
+                            <span id="temple-location"></span>
+                        </div>
+                        <div class="info-row">
+                            <strong>เวลาเปิดทำการ</strong>
+                            <span id="temple-time"></span>
+                        </div>
+                        <div class="info-row">
+                            <strong>ค่าเข้าชม</strong>
+                            <span id="temple-fee"></span>
+                        </div>
+                        <div class="info-row">
+                            <strong>ติดต่อ</strong>
+                            <span id="temple-contact"></span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- แผนที่ -->
+                <section class="detail-section">
+                    <h2>แผนที่ของวัด</h2>
+                    <a id="temple-map" href="#" target="_blank" class="map-btn">เปิดแผนที่ใน Google Maps</a>
+                </section>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="temples-data.js"></script>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const id = parseInt(params.get("id"));
+        const temple = temples.find(t => t.id === id);
+
+        if (temple) {
+            document.getElementById("temple-image").src = temple.image;
+            document.getElementById("temple-image").alt = temple.name;
+            document.getElementById("temple-name").textContent = temple.name;
+            document.getElementById("temple-fullname").textContent = temple.fullName;
+            document.getElementById("temple-short").textContent = temple.shortHistory;
+            document.getElementById("temple-full").textContent = temple.fullHistory;
+            document.getElementById("temple-location").textContent = temple.location;
+            document.getElementById("temple-time").textContent = temple.openTime;
+            document.getElementById("temple-fee").textContent = temple.entranceFee;
+            document.getElementById("temple-contact").textContent = temple.contact;
+
+            // กิจกรรม
+            const activitiesList = document.getElementById("temple-activities");
+            temple.activities.forEach(act => {
+                const li = document.createElement("li");
+                li.textContent = act;
+                activitiesList.appendChild(li);
+            });
+
+            // แผนที่
+            const mapBtn = document.getElementById("temple-map");
+            mapBtn.href = temple.mapUrl;
+
+            document.title = temple.name + " - Bangkok Temples";
+        } else {
+            document.querySelector(".detail-content").innerHTML = `
+                <h1>ไม่พบข้อมูลวัด</h1>
+                <p>กรุณากลับไปเลือกวัดจากหน้าหลัก</p>
+                <a href="index.html#places" class="back-btn">← กลับไปหน้าหลัก</a>
+            `;
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bangkok Temples</title>
+
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+<header class="header">
+    <div class="logo">
+        <img src="images/logo.png" alt="Bangkok Temples Logo">
+    </div>
+    <div class="site-title">Bangkok Temples</div>
+    <nav class="menu">
+        <a href="#home">หน้าแรก</a>
+        <a href="#places">ชื่อวัด</a>
+        <a href="#contact">ติดต่อ</a>
+    </nav>
+</header>
+
+    <main id="home">
+
+        <!-- ================= HERO (Swiper) ================= -->
+        <section class="hero">
+
+            <div class="swiper hero-swiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <img src="images/hero-1.jpg" alt="Hero 1">
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="images/hero-2.jpg" alt="Hero 2">
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="images/hero-3.jpg" alt="Hero 3">
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="images/hero-4.jpg" alt="Hero 4">
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="images/hero-5.jpg" alt="Hero 5">
+                    </div>
+                </div>
+
+                <!-- ชั้นมืด -->
+                <div class="hero-overlay"></div>
+
+                <!-- ปุ่ม Previous / Next -->
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-button-next"></div>
+
+                <!-- จุด indicator -->
+                <div class="swiper-pagination"></div>
+            </div>
+
+            <!-- ข้อความตรงกลาง -->
+            <div class="hero-content">
+                <p class="subtitle">DISCOVER THAILAND</p>
+                <h1>Bangkok Temples</h1>
+                <p>
+                    สำรวจความงดงามของวัดสำคัญในกรุงเทพมหานคร
+                    <br>
+                    เรียนรู้ประวัติศาสตร์ ศิลปะ และวัฒนธรรมไทย
+                </p>
+            </div>
+
+            <!-- ปุ่มเลื่อนลง -->
+            <a href="#places" class="scroll-button">
+                <span>เลือกชมสถานที่</span>
+                <span class="arrow">↓</span>
+            </a>
+        </section>
+
+  <!-- ================= PLACES ================= -->
+<section id="places" class="places">
+    <div class="section-title">
+        <p>EXPLORE</p>
+        <h2>เลือกชมสถานที่</h2>
+        <span>ค้นพบวัดสำคัญในกรุงเทพมหานคร</span>
+    </div>
+
+    <div class="places-grid">
+
+        <!-- 1. วัดพระแก้ว -->
+        <article class="place-card">
+            <div class="card-image">
+                <img src="images/temple-1.jpg" alt="วัดพระแก้ว">
+            </div>
+            <div class="card-content">
+                <h3>วัดพระแก้ว</h3>
+                <p>วัดพระศรีรัตนศาสดาราม วัดประจำรัตนโกสินทร์ ตั้งอยู่ในพระบรมมหาราชวัง</p>
+                <a href="detail.html?id=1" class="card-btn">ดูรายละเอียด</a>
+            </div>
+        </article>
+
+        <!-- 2. วัดปากน้ำ -->
+        <article class="place-card">
+            <div class="card-image">
+                <img src="images/temple-2.jpg" alt="วัดปากน้ำ">
+            </div>
+            <div class="card-content">
+                <h3>วัดปากน้ำ</h3>
+                <p>วัดปากน้ำผดุงธรรม วัดดังย่านภาษีเจริญ มีพระพุทธรูปองค์ใหญ่</p>
+              <a href="detail.html?id=2" class="card-btn">ดูรายละเอียด</a>
+            </div>
+        </article>
+
+        <!-- 3. วัดโพธิ์ -->
+        <article class="place-card">
+            <div class="card-image">
+                <img src="images/temple-3.jpg" alt="วัดโพธิ์">
+            </div>
+            <div class="card-content">
+                <h3>วัดโพธิ์</h3>
+                <p>วัดพระเชตุพน บ้านแห่งการนวดไทย และมีพระนอนองค์ใหญ่</p>
+               <a href="detail.html?id=3" class="card-btn">ดูรายละเอียด</a>
+            </div>
+        </article>
+
+        <!-- 4. วัดอรุณ -->
+        <article class="place-card">
+            <div class="card-image">
+                <img src="images/temple-4.jpg" alt="วัดอรุณ">
+            </div>
+            <div class="card-content">
+                <h3>วัดอรุณ</h3>
+                <p>วัดอรุณราชวราราม วัดโบราณริมแม่น้ำเจ้าพระยา มีพระปรางค์สูงสง่างาม</p>
+                <a href="detail.html?id=4" class="card-btn">ดูรายละเอียด</a>
+            </div>
+        </article>
+
+        <!-- 5. วัดกัลยาณมิตร -->
+        <article class="place-card">
+            <div class="card-image">
+                <img src="images/temple-5.jpg" alt="วัดกัลยาณมิตร">
+            </div>
+            <div class="card-content">
+                <h3>วัดกัลยาณมิตร</h3>
+                <p>วัดจีนโบราณริมแม่น้ำ มีพระพุทธรูปสำริดองค์ใหญ่</p>
+              <a href="detail.html?id=5" class="card-btn">ดูรายละเอียด</a>
+            </div>
+        </article>
+
+        <!-- 6. วัดสระเกศ -->
+        <article class="place-card">
+            <div class="card-image">
+                <img src="images/temple-6.jpg" alt="วัดสระเกศ">
+            </div>
+            <div class="card-content">
+                <h3>วัดสระเกศ</h3>
+                <p>วัดสระเกศราชวรมหาวิหาร มีภูเขาทอง จุดชมวิวกรุงเทพฯ</p>
+                <a href="detail.html?id=6" class="card-btn">ดูรายละเอียด</a>
+            </div>
+        </article>
+
+        <!-- 7. วัดระฆัง -->
+        <article class="place-card">
+            <div class="card-image">
+                <img src="images/temple-7.jpg" alt="วัดระฆัง">
+            </div>
+            <div class="card-content">
+                <h3>วัดระฆัง</h3>
+                <p>วัดระฆังโฆสิตารามวรมหาวิหาร วัดโบราณฝั่งธนบุรี</p>
+                <a href="detail.html?id=7" class="card-btn">ดูรายละเอียด</a>>
+            </div>
+        </article>
+
+        <!-- 8. วัดเบญจมบพิตร -->
+        <article class="place-card">
+            <div class="card-image">
+                <img src="images/temple-8.jpg" alt="วัดเบญจมบพิตร">
+            </div>
+            <div class="card-content">
+                <h3>วัดเบญจมบพิตร</h3>
+                <p>วัดหินอ่อนที่สวยงาม มีสถาปัตยกรรมแบบไทยประยุกต์</p>
+                <a href="detail.html?id=8" class="card-btn">ดูรายละเอียด</a>
+            </div>
+        </article>
+
+        <!-- 9. วัดไตรมิตร -->
+        <article class="place-card">
+            <div class="card-image">
+                <img src="images/temple-9.jpg" alt="วัดไตรมิตร">
+            </div>
+            <div class="card-content">
+                <h3>วัดไตรมิตร</h3>
+                <p>บ้านของพระพุทธมหาสุวรรณปฏิมากร (หลวงพ่อทองคำ)</p>
+                <a href="detail.html?id=9" class="card-btn">ดูรายละเอียด</a>
+            </div>
+        </article>
+
+        <!-- 10. วัดราชบพิธ -->
+        <article class="place-card">
+            <div class="card-image">
+                <img src="images/temple-10.jpg" alt="วัดราชบพิธ">
+            </div>
+            <div class="card-content">
+                <h3>วัดราชบพิธ</h3>
+                <p>วัดประจำรัชกาลที่ 5 มีสถาปัตยกรรมผสมตะวันตก</p>
+              <a href="detail.html?id=10" class="card-btn">ดูรายละเอียด</a>
+            </div>
+        </article>
+
+    </div>
+</section>
+<section id="contact" class="contact">
+    <div class="contact-container">
+        <div class="section-title">
+            <p>CONTACT</p>
+            <h2>ติดต่อเรา</h2>
+            <span>สอบถามข้อมูลเพิ่มเติมเกี่ยวกับวัดในกรุงเทพฯ</span>
+        </div>
+
+        <div class="contact-content">
+            <!-- ข้อมูลติดต่อ -->
+            <div class="contact-info">
+                <div class="contact-item">
+                    <strong>อีเมล</strong>
+                    <p>jisonmarma132@gmail.com</p>
+                </div>
+                <div class="contact-item">
+                    <strong>โทรศัพท์</strong>
+                    <p>0820787524</p>
+                </div>
+                <div class="contact-item">
+                    <strong>ที่อยู่</strong>
+                    <p>กรุงเทพมหานคร ประเทศไทย</p>
+                </div>
+            </div>
+
+            <!-- ฟอร์มติดต่อ -->
+            <form class="contact-form">
+                <div class="form-group">
+                    <input type="text" placeholder="ชื่อของคุณ" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="อีเมล" required>
+                </div>
+                <div class="form-group">
+                    <textarea rows="5" placeholder="ข้อความของคุณ" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">ส่งข้อความ</button>
+            </form>
+        </div>
+    </div>
+</section>
